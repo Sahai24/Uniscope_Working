@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniScope | Explore Universities with Confidence</title>
+    <meta
+      name="description"
+      content="Search, compare, review, and save universities with UniScope."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <a class="brand" href="#discover" aria-label="UniScope home">
+          <span class="brand-mark">U</span>
+          <span>
+            <strong>UniScope</strong>
+            <small>Explore with confidence</small>
+          </span>
+        </a>
+        <nav class="nav-list">
+          <a href="#discover" class="nav-link active" data-section="discover">
+            <span aria-hidden="true">⌕</span> Discover
+          </a>
+          <a href="#compare" class="nav-link" data-section="compare">
+            <span aria-hidden="true">⇄</span> Compare
+          </a>
+          <a href="#saved" class="nav-link" data-section="saved">
+            <span aria-hidden="true">☆</span> Saved
+          </a>
+          <a href="#profile" class="nav-link" data-section="profile">
+            <span aria-hidden="true">◉</span> Profile
+          </a>
+          <a href="#admin" class="nav-link" data-section="admin">
+            <span aria-hidden="true">▦</span> Admin
+          </a>
+        </nav>
+        <div class="sidebar-panel">
+          <p class="eyebrow">Application status</p>
+          <div class="meter">
+            <span style="width: 78%"></span>
+          </div>
+          <p>3,428 reviews processed this month</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Student decision workspace</p>
+            <h1>Find the university that fits how you learn, live, and grow.</h1>
+          </div>
+          <button class="primary-action" id="openReviewBtn" type="button">Write Review</button>
+        </header>
+
+        <section id="discover" class="view active-view">
+          <div class="hero">
+            <img src="assets/campus-hero.png" alt="Students walking through a modern campus" />
+            <div class="hero-content">
+              <div class="search-card" role="search">
+                <label for="searchInput">Search universities, cities, courses</label>
+                <div class="search-row">
+                  <input id="searchInput" type="search" placeholder="Try computer science in Canada" />
+                  <button id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
+                </div>
+                <div class="quick-filters" aria-label="Quick filters">
+                  <button type="button" data-chip="Placement">Placements</button>
+                  <button type="button" data-chip="Scholarships">Scholarships</button>
+                  <button type="button" data-chip="International">International</button>
+                  <button type="button" data-chip="Research">Research</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <aside class="filter-panel" aria-label="Filters">
+              <div class="panel-head">
+                <h2>Filters</h2>
+                <button id="resetFiltersBtn" type="button">Reset</button>
+              </div>
+              <label>
+                Location
+                <select id="locationFilter">
+                  <option value="All">All locations</option>
+                </select>
+              </label>
+              <label>
+                Course strength
+                <select id="courseFilter">
+                  <option value="All">All courses</option>
+                </select>
+              </label>
+              <label>
+                Max yearly fee
+                <input id="feeFilter" type="range" min="10000" max="75000" value="75000" step="5000" />
+                <span id="feeValue" class="range-value">$75k</span>
+              </label>
+              <label class="check-row">
+                <input id="scholarshipFilter" type="checkbox" />
+                Scholarships available
+              </label>
+              <label class="check-row">
+                <input id="campusFilter" type="checkbox" />
+                Strong campus life
+              </label>
+            </aside>
+
+            <section class="results-panel" aria-live="polite">
+              <div class="panel-head">
+                <div>
+                  <h2>Universities</h2>
+                  <p id="resultCount">0 matches</p>
+                </div>
+                <select id="sortSelect" aria-label="Sort universities">
+                  <option value="rating">Top rated</option>
+                  <option value="fee">Lowest fee</option>
+                  <option value="placement">Best placements</option>
+                  <option value="reviews">Most reviewed</option>
+                </select>
+              </div>
+              <div id="universityGrid" class="university-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="compare" class="view">
+          <div class="section-head">
+            <h2>Compare Universities</h2>
+            <p>Select up to three universities from Discover to compare academics, costs, placements, and culture.</p>
+          </div>
+          <div id="compareTable" class="compare-table"></div>
+        </section>
+
+        <section id="saved" class="view">
+          <div class="section-head">
+            <h2>Saved Universities</h2>
+            <p>Your shortlist stays in this browser so you can keep exploring.</p>
+          </div>
+          <div id="savedGrid" class="university-grid"></div>
+        </section>
+
+        <section id="profile" class="view">
+          <div class="section-head">
+            <h2>Student Profile</h2>
+            <p>Preferences personalize recommendations and keep your review history organized.</p>
+          </div>
+          <div class="profile-layout">
+            <form class="profile-card">
+              <label>
+                Intended program
+                <input value="Data Science and AI" />
+              </label>
+              <label>
+                Preferred region
+                <select>
+                  <option>North America</option>
+                  <option>Europe</option>
+                  <option>Asia Pacific</option>
+                </select>
+              </label>
+              <label>
+                Budget comfort
+                <input type="range" min="10000" max="75000" value="45000" />
+              </label>
+              <button class="primary-action" type="button">Update Preferences</button>
+            </form>
+            <div class="activity-list">
+              <article>
+                <strong>Reviews written</strong>
+                <span>4</span>
+              </article>
+              <article>
+                <strong>Universities saved</strong>
+                <span id="savedCount">0</span>
+              </article>
+              <article>
+                <strong>Comparison sets</strong>
+                <span id="compareCount">0</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin" class="view">
+          <div class="section-head">
+            <h2>Dashboard & Admin Panel</h2>
+            <p>Moderate reviews, watch sentiment trends, and maintain university records.</p>
+          </div>
+          <div class="admin-grid">
+            <article class="stat-card"><strong>Pending reviews</strong><span>42</span></article>
+            <article class="stat-card"><strong>Flagged reports</strong><span>7</span></article>
+            <article class="stat-card"><strong>New institutions</strong><span>18</span></article>
+            <article class="stat-card"><strong>Trust score</strong><span>94%</span></article>
+          </div>
+          <div class="moderation-panel">
+            <h3>Moderation Queue</h3>
+            <div id="moderationList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="reviewDialog">
+      <form method="dialog" class="review-form">
+        <div class="panel-head">
+          <h2>Write a Review</h2>
+          <button type="submit" aria-label="Close">×</button>
+        </div>
+        <label>
+          University
+          <select id="reviewUniversity"></select>
+        </label>
+        <label>
+          Rating
+          <input id="reviewRating" type="range" min="1" max="5" value="4" step="0.5" />
+          <span id="reviewRatingValue">4.0</span>
+        </label>
+        <label>
+          Experience
+          <textarea id="reviewText" rows="5" placeholder="Share academics, campus life, placements, or support quality."></textarea>
+        </label>
+        <button id="submitReviewBtn" class="primary-action" type="button">Submit Review</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
